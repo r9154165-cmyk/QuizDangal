@@ -1,0 +1,7 @@
+node_modules
+dist
+functions/lib
+.env
+.env.local
+functions/.secret.local
+*.log

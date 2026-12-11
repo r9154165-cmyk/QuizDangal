@@ -1,0 +1,132 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "gameCodeIndex": {
+      "$code": {
+        ".read": true,
+        ".write": false
+      }
+    },
+    "games": {
+      "$gameId": {
+        ".read": "auth != null",
+        "hostId": {
+          ".write": false
+        },
+        "gameCode": {
+          ".write": false
+        },
+        "mode": {
+          ".write": false
+        },
+        "status": {
+          ".write": false
+        },
+        "totalQuestions": {
+          ".write": false
+        },
+        "currentQuestionIndex": {
+          ".write": false
+        },
+        "questionDurationSeconds": {
+          ".write": false
+        },
+        "pointsPerCorrectAnswer": {
+          ".write": false
+        },
+        "lobbyLocked": {
+          ".write": false
+        },
+        "questionStartedAt": {
+          ".write": false
+        },
+        "questionEndsAt": {
+          ".write": false
+        },
+        "firstResponderTeamId": {
+          ".write": false
+        },
+        "maxPlayers": {
+          ".write": false
+        },
+        "activeQuestionId": {
+          ".write": false
+        },
+        "createdAt": {
+          ".write": false
+        },
+        "teamCodeIndex": {
+          ".write": false,
+          "$code": {
+            ".read": "auth != null"
+          }
+        },
+        "teams": {
+          ".write": false,
+          "$teamId": {
+            "score": {
+              ".write": false
+            },
+            "memberCount": {
+              ".write": false
+            }
+          }
+        },
+        "questions": {
+          "comment_": "Public question view \u2014 never includes correctOptionIndex. Written only by Cloud Functions (stripAnswerForClient).",
+          ".write": false
+        },
+        "questionsPrivate": {
+          "comment_": "Server-only. correctOptionIndex lives here and is never exposed by a rule that lets a client read it.",
+          ".read": false,
+          ".write": false
+        },
+        "liveAnswers": {
+          "$questionId": {
+            ".read": "auth != null && auth.uid === root.child('games/'+$gameId+'/hostId').val()",
+            "$teamId": {
+              ".read": "auth != null && auth.uid === root.child('games/'+$gameId+'/hostId').val() || (auth != null && root.child('games/'+$gameId+'/players/'+auth.uid+'/teamId').val() === $teamId)"
+            },
+            "players": {
+              "$playerId": {
+                ".read": "auth != null && auth.uid === root.child('games/'+$gameId+'/hostId').val() || (auth != null && auth.uid === $playerId)"
+              }
+            }
+          },
+          ".write": false
+        },
+        "players": {
+          "$playerId": {
+            ".write": "auth != null && auth.uid === $playerId && !newData.hasChild('score') && !newData.hasChild('teamId') && !newData.hasChild('role')",
+            "comment_": "A player may only touch their own presence heartbeat (isOnline/lastSeenAt) directly. Everything else (join, score, team assignment) goes through callable functions using the Admin SDK.",
+            "isOnline": {
+              ".write": "auth != null && auth.uid === $playerId"
+            },
+            "lastSeenAt": {
+              ".write": "auth != null && auth.uid === $playerId"
+            },
+            "score": {
+              ".write": false
+            },
+            "correctCount": {
+              ".write": false
+            },
+            "wrongCount": {
+              ".write": false
+            },
+            "teamId": {
+              ".write": false
+            },
+            "role": {
+              ".write": false
+            },
+            "displayName": {
+              ".write": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

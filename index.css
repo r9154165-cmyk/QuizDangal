@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-dangal-bg font-display antialiased;
+    background-image: radial-gradient(ellipse at top, rgba(139, 92, 246, 0.18), transparent 60%),
+      radial-gradient(ellipse at bottom, rgba(59, 130, 246, 0.14), transparent 60%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
